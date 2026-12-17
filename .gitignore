@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local data and generated outputs
+server/hallucination.db*
+server/uploads/
+server/results/
+server/assets/
+__pycache__/
+*.py[cod]
+
+# Model weights and generated training assets
+*.pt
+server/models/*.onnx
+server/models/donors/
+
+# Identifiable demo portraits are intentionally not published
+public/samples/filtered_warp_sample.jpg
+public/samples/masked_cctv_sample.jpg
+public/samples/shocked_warp_sample.webp
+public/samples/snap_warp_sample.webp
+
+# Local research documents and extracted figures
+*.docx
+extracted_images/
+generate_paper.py

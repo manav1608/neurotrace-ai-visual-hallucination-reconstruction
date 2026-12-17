@@ -1,0 +1,124 @@
+{
+  "dataset_name": "LFW (Labeled Faces in the Wild)",
+  "sample_size": 350,
+  "metrics": {
+    "mouth_w_ratio": {
+      "mean": 0.9049084721556581,
+      "std": 0.03505993377595594,
+      "threshold_high": 1.010088273483526
+    },
+    "mouth_cavity_dark_ratio": {
+      "mean": 0.05120672534069607,
+      "std": 0.07775640528263424,
+      "threshold_scream_void": 0.35
+    },
+    "eye_sclera_white_ratio": {
+      "mean": 0.12461949067968592,
+      "std": 0.18368631564703067,
+      "threshold_bug_eye": 0.7675215954442932
+    },
+    "brow_steepness": {
+      "mean": 45.967594078214006,
+      "std": 11.089049115023997,
+      "threshold_warp": 77.0169316002812
+    }
+  },
+  "donors": [
+    {
+      "id": 0,
+      "file": "donor_0.png",
+      "hsv": [
+        51.2,
+        88.8,
+        135.4
+      ],
+      "width": 70,
+      "height": 57,
+      "iod": 42.83720389284115
+    },
+    {
+      "id": 1,
+      "file": "donor_1.png",
+      "hsv": [
+        16.6,
+        136.1,
+        106.8
+      ],
+      "width": 71,
+      "height": 53,
+      "iod": 41.505973457949956
+    },
+    {
+      "id": 2,
+      "file": "donor_2.png",
+      "hsv": [
+        12.9,
+        124.6,
+        168.9
+      ],
+      "width": 79,
+      "height": 49,
+      "iod": 46.376053073102526
+    },
+    {
+      "id": 3,
+      "file": "donor_3.png",
+      "hsv": [
+        24.2,
+        75.6,
+        129.2
+      ],
+      "width": 79,
+      "height": 49,
+      "iod": 46.45573225898212
+    },
+    {
+      "id": 4,
+      "file": "donor_4.png",
+      "hsv": [
+        14.7,
+        104.7,
+        159.7
+      ],
+      "width": 79,
+      "height": 44,
+      "iod": 51.371434012532845
+    },
+    {
+      "id": 5,
+      "file": "donor_5.png",
+      "hsv": [
+        56.3,
+        62.6,
+        141.9
+      ],
+      "width": 77,
+      "height": 57,
+      "iod": 45.71215042384691
+    },
+    {
+      "id": 6,
+      "file": "donor_6.png",
+      "hsv": [
+        13.6,
+        154.1,
+        116.6
+      ],
+      "width": 84,
+      "height": 56,
+      "iod": 51.52295595180646
+    },
+    {
+      "id": 7,
+      "file": "donor_7.png",
+      "hsv": [
+        46.4,
+        94.3,
+        154.0
+      ],
+      "width": 79,
+      "height": 53,
+      "iod": 46.22109478178228
+    }
+  ]
+}
