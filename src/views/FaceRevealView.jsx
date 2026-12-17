@@ -4,7 +4,6 @@ import {
   Upload,
   Play,
   RotateCcw,
-  Sparkles,
   Eye,
   EyeOff,
   Activity,
@@ -29,74 +28,6 @@ export default function FaceRevealView() {
   const [progress, setProgress] = useState(0);
   const [currentStep, setCurrentStep] = useState('');
   const [result, setResult] = useState(null);
-
-  // Load sample for Mask Removal (Image 1)
-  const handleLoadSampleMask = async () => {
-    try {
-      addToast('Loading Masked Face sample (Image 1)...', 'info', 2000);
-      const res = await fetch('/samples/masked_cctv_sample.jpg');
-      const blob = await res.blob();
-      const file = new File([blob], 'masked_cctv_sample.jpg', { type: 'image/jpeg' });
-
-      setImageFile(file);
-      setImagePreview('/samples/masked_cctv_sample.jpg');
-      setResult(null);
-      addToast('Masked sample loaded! Click "Run Face Reveal & De-Filtering"', 'success', 3000);
-    } catch (err) {
-      addToast('Failed to load sample: ' + err.message, 'error');
-    }
-  };
-
-  // Load sample for Filter Removal (Image 2)
-  const handleLoadSampleFilter = async () => {
-    try {
-      addToast('Loading Filtered Face sample (Image 2)...', 'info', 2000);
-      const res = await fetch('/samples/filtered_warp_sample.jpg');
-      const blob = await res.blob();
-      const file = new File([blob], 'filtered_warp_sample.jpg', { type: 'image/jpeg' });
-
-      setImageFile(file);
-      setImagePreview('/samples/filtered_warp_sample.jpg');
-      setResult(null);
-      addToast('Warp filter sample loaded! Click "Run Face Reveal & De-Filtering"', 'success', 3000);
-    } catch (err) {
-      addToast('Failed to load sample: ' + err.message, 'error');
-    }
-  };
-
-  // Load sample for Shocked / Gaping Mouth Warp (Image 3)
-  const handleLoadSampleShocked = async () => {
-    try {
-      addToast('Loading Shocked / Big Eyes & Gaping Mouth sample (Image 3)...', 'info', 2000);
-      const res = await fetch('/samples/shocked_warp_sample.webp');
-      const blob = await res.blob();
-      const file = new File([blob], 'shocked_warp_sample.webp', { type: 'image/webp' });
-
-      setImageFile(file);
-      setImagePreview('/samples/shocked_warp_sample.webp');
-      setResult(null);
-      addToast('Shocked filter sample loaded! Click "Run Face Reveal & De-Filtering"', 'success', 3000);
-    } catch (err) {
-      addToast('Failed to load sample: ' + err.message, 'error');
-    }
-  };
-
-  // Load sample for Snapchat Big Mouth & Bug Eyes (Image 4)
-  const handleLoadSampleSnap = async () => {
-    try {
-      addToast('Loading Snapchat Big Mouth & Bug Eyes sample (Image 4)...', 'info', 2000);
-      const res = await fetch('/samples/snap_warp_sample.webp');
-      const blob = await res.blob();
-      const file = new File([blob], 'snap_warp_sample.webp', { type: 'image/webp' });
-
-      setImageFile(file);
-      setImagePreview('/samples/snap_warp_sample.webp');
-      setResult(null);
-      addToast('Snapchat filter sample loaded! Click "Run Face Reveal & De-Filtering"', 'success', 3000);
-    } catch (err) {
-      addToast('Failed to load sample: ' + err.message, 'error');
-    }
-  };
 
   const handleUpload = (e) => {
     const file = e.target.files?.[0];
@@ -140,7 +71,7 @@ export default function FaceRevealView() {
             return prev + 12;
           }
           if (prev < 65) {
-            setCurrentStep('Running GAN-based inpainting on occluded regions...');
+            setCurrentStep('Generating an experimental edit for occluded regions...');
             return prev + 12;
           }
           setCurrentStep('Computing face reveal quality metrics...');
@@ -238,31 +169,14 @@ export default function FaceRevealView() {
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--accent-rose)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '6px' }}>
               <ScanFace size={14} />
-              Feature 3 — Face Reveal & De-Occlusion Engine
+              Feature 3 — Face Analysis & Synthetic Reconstruction
             </div>
-            <h2 style={{ fontSize: '20px', fontWeight: 800 }}>Occluded Face → Detect Masks / Filters → Generate Revealed Original Face</h2>
+            <h2 style={{ fontSize: '20px', fontWeight: 800 }}>Analyze an occluded or filtered face image</h2>
             <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '4px' }}>
-              Detects and removes face occlusions (masks, sunglasses, scarves, hand-coverings, stickers) and applied visual filters
-              (beauty, colour tint, saturation, vignette, gamma), then reconstructs the original unobstructed face using GAN-based inpainting.
+              Experimental analysis may generate synthetic edits; it cannot recover or verify a person's true appearance. Upload only an image you have permission to process.
             </p>
           </div>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            <button className="btn btn-secondary btn-sm" onClick={handleLoadSampleMask}>
-              <Sparkles size={14} />
-              Sample 1: Masked CCTV
-            </button>
-            <button className="btn btn-secondary btn-sm" onClick={handleLoadSampleFilter}>
-              <Sparkles size={14} />
-              Sample 2: Warp Filter
-            </button>
-            <button className="btn btn-secondary btn-sm" onClick={handleLoadSampleShocked}>
-              <Sparkles size={14} />
-              Sample 3: Shocked O-Mouth
-            </button>
-            <button className="btn btn-secondary btn-sm" onClick={handleLoadSampleSnap}>
-              <Sparkles size={14} />
-              Sample 4: Snapchat Big Mouth
-            </button>
             {(imagePreview || result) && (
               <button className="btn btn-ghost btn-sm" onClick={resetAll}>
                 <RotateCcw size={14} />

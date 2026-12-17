@@ -114,13 +114,17 @@ async function testAll() {
     }
   }
 
+  if (!faceSamples.some((sample) => fs.existsSync(path.join(samplesDir, sample.file)))) {
+    console.log('Face Reveal samples are not included; provide authorized images locally to test this endpoint.');
+  }
+
   // 5. Test Analytics & Sessions Overview
   console.log('\n--- 5. Testing Analytics & Audit Logs ---');
   const resAnalytics = await fetch('http://localhost:3001/api/analytics/overview');
   const analyticsData = await resAnalytics.json();
   console.log('✅ Analytics Overview:', analyticsData.overview);
 
-  console.log('\n🎉 ALL VISUAL HALLUCINATION & RECONSTRUCTION PIPELINES VALIDATED SUCCESSFULLY!');
+  console.log('\n🎉 Core visual analysis, reconstruction, and analytics tests completed.');
 }
 
 testAll().catch(err => {
